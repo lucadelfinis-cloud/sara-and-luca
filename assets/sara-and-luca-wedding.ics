@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sara and Luca//Save the Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:sara-luca-wedding-20270821@save-the-date
+DTSTAMP:20261206T120000Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270822
+SUMMARY:Sara & Luca's Wedding
+LOCATION:Heritage Estate Winery and Events\, 421 Penetanguishene Rd\, Barrie\, ON L4M 0H1
+DESCRIPTION:Save the date! Formal invitation to follow.
+END:VEVENT
+END:VCALENDAR
