@@ -199,6 +199,58 @@ body.is-sealed .details { visibility: hidden; }
 .env__leaves { z-index: 0; left: -6%; bottom: -16%; width: 34%; height: 22%; pointer-events: none; }
 .env__leaves svg { position: absolute; overflow: visible; filter: drop-shadow(0 3px 3px rgba(36, 24, 20, .18)); }
 
+/* ── "Scroll" cue under the envelope, once it has opened ── */
+.scroll-cue {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: max(14px, 2.2svh);
+  translate: -50% 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  font-family: var(--sc);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: .34em;
+  text-indent: .34em; /* keeps the letter-spaced word visually centred over the arrow */
+  color: var(--walnut);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .9s var(--ease), translate .9s var(--ease), visibility 0s .9s;
+}
+.scroll-cue:focus { outline: none; }
+.scroll-cue:focus-visible { outline: 1px solid var(--mahogany); outline-offset: 2px; }
+.scroll-cue__arrow {
+  width: 13px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--moss);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cueDrift 2.2s ease-in-out infinite;
+}
+@keyframes cueDrift {
+  0%, 100% { translate: 0 -2px; opacity: .55; }
+  50% { translate: 0 5px; opacity: 1; }
+}
+.mode-cards.is-open:not(.has-scrolled) .scroll-cue {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  transition-delay: .25s, .25s, 0s;
+}
+/* once open, tapping the envelope again glides down to the details */
+.mode-cards.is-open .env { cursor: pointer; }
+
 /* (the photo-mode reveal still uses this for its own scroll cue) */
 @keyframes cue { to { top: 100%; } }
 
@@ -684,6 +736,7 @@ body.is-sealed .details { visibility: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-cue__arrow { animation: none; }
   *, *::before, *::after {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;

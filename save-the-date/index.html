@@ -24,8 +24,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cormorant+SC:wght@400;500;700&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="../assets/img/walking-arm-in-arm.jpg">
-  <link rel="stylesheet" href="../assets/css/base.css?v=45">
-  <link rel="stylesheet" href="../assets/css/save-the-date.css?v=45">
+  <link rel="stylesheet" href="../assets/css/base.css?v=47">
+  <link rel="stylesheet" href="../assets/css/save-the-date.css?v=47">
 </head>
 <body class="is-sealed">
 
@@ -169,6 +169,14 @@
 
         </div>
       </div>
+
+      <!-- appears once the envelope has opened; fades away when they start scrolling -->
+      <button type="button" class="scroll-cue sc" id="scrollCue">
+        <span>Scroll</span>
+        <svg class="scroll-cue__arrow" viewBox="0 0 14 22" aria-hidden="true">
+          <path d="M7 1 V20 M1.5 14.5 L7 20 L12.5 14.5" />
+        </svg>
+      </button>
     </section>
 
     <div class="details" id="details">
@@ -182,7 +190,7 @@
 
       <p class="sc announce__day" data-reveal>Saturday</p>
       <p class="sc announce__date" data-reveal>August 21, 2027</p>
-      <img class="announce__sketch" data-reveal src="../assets/img/venue-sketch.svg?v=45" alt="Pen sketch of Heritage Estate Winery and Events" width="3256" height="1787" loading="lazy">
+      <img class="announce__sketch" data-reveal src="../assets/img/venue-sketch.svg?v=47" alt="Pen sketch of Heritage Estate Winery and Events" width="3256" height="1787" loading="lazy">
       <p class="announce__venue" data-reveal>Heritage Estate Winery &amp; Events</p>
       <a class="announce__address" data-reveal id="mapLink" target="_blank" rel="noopener"
          href="https://www.google.com/maps/search/?api=1&amp;query=Heritage+Estate+Winery+and+Events+421+Penetanguishene+Rd+Barrie+ON+L4M+0H1">
@@ -301,7 +309,7 @@
     </div>
   </main>
 
-  <script src="../assets/js/config.js?v=45"></script>
-  <script src="../assets/js/save-the-date.js?v=45"></script>
+  <script src="../assets/js/config.js?v=47"></script>
+  <script src="../assets/js/save-the-date.js?v=47"></script>
 </body>
 </html>

@@ -292,7 +292,24 @@
     // unlock scrolling once the last card has landed, so nothing changes mid-animation
     setTimeout(finishOpening, reduceMotion ? 0 : 3450);
   }
-  envelope.addEventListener("click", openEnvelope);
+  envelope.addEventListener("click", function () {
+    if (opened) scrollToDetails(); else openEnvelope();
+  });
+
+  // After it has opened: the "Scroll" cue (or tapping the envelope again) glides down to the details
+  function scrollToDetails() {
+    if (!document.body.classList.contains("is-open")) return; // still mid-animation
+    $("#details").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+  $("#scrollCue").addEventListener("click", scrollToDetails);
+  // the cue fades away for good once they start scrolling
+  function markScrolled() {
+    if (window.scrollY > 40 && document.body.classList.contains("is-open")) {
+      document.body.classList.add("has-scrolled");
+      window.removeEventListener("scroll", markScrolled);
+    }
+  }
+  window.addEventListener("scroll", markScrolled, { passive: true });
   envelope.addEventListener("keydown", function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); }
   });
